@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Quản lý phim')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Quản lý phim</h1>
+
+    <form class="card" th:action="@{/admin/movies}" method="post">
+        <h3>Thêm phim mới</h3>
+        <div class="form-row">
+            <div><label>Tên phim</label><input type="text" name="title" required></div>
+            <div><label>Thể loại</label><input type="text" name="genre" required></div>
+            <div><label>Thời lượng (phút)</label><input type="number" name="duration" min="1" value="100" required></div>
+            <div><label>Độ tuổi (0 = mọi lứa tuổi)</label><input type="number" name="ageLimit" min="0" value="0" required></div>
+            <div><button class="btn green" type="submit">Thêm phim</button></div>
+        </div>
+    </form>
+
+    <table>
+        <thead><tr><th>Mã</th><th>Tên phim</th><th>Thể loại</th><th>Thời lượng</th><th>Độ tuổi</th><th>Trạng thái</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="m : ${movies}">
+            <td th:text="${m.id}"></td>
+            <td th:text="${m.title}"></td>
+            <td th:text="${m.genre}"></td>
+            <td th:text="${m.duration} + ' phút'"></td>
+            <td th:text="${m.ageLimit == 0} ? 'Mọi lứa tuổi' : ${m.ageLimit} + '+'"></td>
+            <td>
+                <span class="badge ok" th:if="${m.showing}" th:text="${m.status.displayName}"></span>
+                <span class="badge off" th:unless="${m.showing}" th:text="${m.status.displayName}"></span>
+            </td>
+            <td>
+                <form class="inline" th:action="@{/admin/movies/{id}/toggle(id=${m.id})}" method="post">
+                    <button class="btn gray" type="submit" th:text="${m.showing} ? 'Ngừng chiếu' : 'Chiếu lại'"></button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

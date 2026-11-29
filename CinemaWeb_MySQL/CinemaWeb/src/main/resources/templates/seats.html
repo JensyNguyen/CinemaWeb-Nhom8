@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Chọn ghế')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Chọn ghế: <span th:text="${showtime.movie.title}">Phim</span></h1>
+    <p class="muted">
+        Suất <b th:text="${showtime.id}"></b> •
+        <span th:text="${showtime.room.name}"></span> •
+        <span th:text="${#temporals.format(showtime.startTime, 'dd/MM/yyyy HH:mm')}"></span> •
+        Giá cơ bản <b th:text="${#numbers.formatDecimal(showtime.basePrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></b>
+    </p>
+
+    <form th:action="@{/bookings}" method="post" class="card">
+        <input type="hidden" name="showtimeId" th:value="${showtime.id}">
+
+        <label>Khách hàng</label>
+        <select name="customerId" required>
+            <option value="">-- Chọn khách hàng --</option>
+            <option th:each="c : ${customers}" th:value="${c.id}"
+                    th:text="${c.id + ' - ' + c.fullName + ' (' + c.type.displayName + ')'}"></option>
+        </select>
+        <a th:href="@{/customers}" class="muted">+ Đăng ký khách hàng mới</a>
+
+        <div class="screen">MÀN HÌNH</div>
+        <div class="seat-map">
+            <div class="seat-row" th:each="entry : ${rows}">
+                <span class="row-label" th:text="${entry.key}">A</span>
+                <label class="seat" th:each="seat : ${entry.value}"
+                       th:classappend="${seat.type.name().toLowerCase()} + (${seat.available} ? '' : ' booked')">
+                    <input type="checkbox" name="seats" th:value="${seat.number}" th:disabled="${!seat.available}">
+                    <span th:text="${seat.number}">A1</span>
+                </label>
+            </div>
+        </div>
+
+        <p class="legend">
+            <span><i class="dot"></i>Ghế thường</span>
+            <span><i class="dot vip"></i>Ghế VIP (+<span th:text="${#numbers.formatDecimal(vipSurcharge, 0, 'COMMA', 0, 'POINT')}"></span> đ)</span>
+            <span><i class="dot double"></i>Ghế đôi (+<span th:text="${#numbers.formatDecimal(doubleSurcharge, 0, 'COMMA', 0, 'POINT')}"></span> đ)</span>
+            <span><i class="dot booked"></i>Đã đặt</span>
+            <span><i class="dot sel"></i>Đang chọn</span>
+        </p>
+        <p class="muted">Giá cuối = (giá cơ bản + phụ phí ghế) × (1 − giảm giá). Sinh viên giảm 20%, thành viên VIP giảm 15%.</p>
+
+        <button class="btn green" type="submit">Đặt vé</button>
+        <a class="btn gray" th:href="@{/movies/{id}/showtimes(id=${showtime.movie.id})}">← Quay lại</a>
+    </form>
+</main>
+</body>
+</html>

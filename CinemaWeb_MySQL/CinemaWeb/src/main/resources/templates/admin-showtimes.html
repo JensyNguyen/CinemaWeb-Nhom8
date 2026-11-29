@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Quản lý suất chiếu')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Quản lý suất chiếu</h1>
+
+    <form class="card" th:action="@{/admin/showtimes}" method="post">
+        <h3>Thêm suất chiếu mới</h3>
+        <div class="form-row">
+            <div>
+                <label>Phim (đang chiếu)</label>
+                <select name="movieId" required>
+                    <option th:each="m : ${movies}" th:value="${m.id}" th:text="${m.title} + ' (' + ${m.duration} + ' phút)'"></option>
+                </select>
+            </div>
+            <div>
+                <label>Phòng chiếu</label>
+                <select name="roomId" required>
+                    <option th:each="r : ${rooms}" th:value="${r.id}" th:text="${r.name} + ' (' + ${r.rows * r.cols} + ' ghế)'"></option>
+                </select>
+            </div>
+            <div><label>Thời gian bắt đầu</label><input type="datetime-local" name="startTime" required></div>
+            <div><label>Giá vé cơ bản (đ)</label><input type="number" name="basePrice" min="1000" step="1000" value="80000" required></div>
+            <div><button class="btn green" type="submit">Thêm suất chiếu</button></div>
+        </div>
+        <p class="muted">Giờ kết thúc tự tính từ thời lượng phim. Không được trùng giờ với suất khác trong cùng phòng.</p>
+    </form>
+
+    <table>
+        <thead><tr><th>Mã</th><th>Phim</th><th>Phòng</th><th>Bắt đầu</th><th>Kết thúc</th><th>Giá cơ bản</th><th>Ghế trống</th></tr></thead>
+        <tbody>
+        <tr th:each="s : ${showtimes}">
+            <td th:text="${s.id}"></td>
+            <td th:text="${s.movie.title}"></td>
+            <td th:text="${s.room.name}"></td>
+            <td th:text="${#temporals.format(s.startTime, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${#temporals.format(s.endTime, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${#numbers.formatDecimal(s.basePrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+            <td th:text="${#lists.size(s.availableSeats)} + ' / ' + ${#lists.size(s.seats)}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

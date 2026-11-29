@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f5f9; color: #222; }
+nav { background: #1f2a44; padding: 0 20px; display: flex; align-items: center; flex-wrap: wrap; }
+nav .brand { color: #ffc107; font-weight: bold; font-size: 18px; margin-right: 24px; padding: 14px 0; }
+nav a { color: #fff; text-decoration: none; padding: 14px 12px; }
+nav a:hover { background: #2f3d62; }
+.container { max-width: 1050px; margin: 24px auto; padding: 0 16px; }
+h1 { margin-top: 0; }
+.card { background: #fff; border-radius: 8px; padding: 18px; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e3e5ec; text-align: left; font-size: 14px; }
+th { background: #eef0f6; }
+.btn { display: inline-block; background: #2563eb; color: #fff; border: none; border-radius: 5px; padding: 8px 14px; cursor: pointer; text-decoration: none; font-size: 14px; }
+.btn:hover { background: #1d4ed8; }
+.btn.danger { background: #dc2626; }
+.btn.green { background: #16a34a; }
+.btn.gray { background: #6b7280; }
+input, select { padding: 8px; border: 1px solid #c7cbd6; border-radius: 5px; font-size: 14px; margin: 4px 0 10px; }
+label { display: block; font-weight: 600; font-size: 14px; }
+.form-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+.alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; }
+.alert.success { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+.alert.error { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+.badge { padding: 2px 9px; border-radius: 12px; font-size: 12px; color: #fff; }
+.badge.ok { background: #16a34a; }
+.badge.off { background: #9ca3af; }
+.badge.warn { background: #f59e0b; }
+.inline { display: inline; }
+.movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.movie-card h3 { margin: 0 0 6px; }
+.muted { color: #6b7280; font-size: 13px; }
+.screen { background: #cbd5e1; text-align: center; padding: 6px; border-radius: 4px 4px 40px 40px; margin: 10px auto 20px; width: 70%; font-size: 13px; letter-spacing: 4px; }
+.seat-map { text-align: center; overflow-x: auto; }
+.seat-row { margin: 6px 0; white-space: nowrap; }
+.row-label { display: inline-block; width: 24px; font-weight: bold; }
+.seat { display: inline-block; width: 46px; margin: 0 3px; padding: 6px 0; border-radius: 6px; border: 2px solid #94a3b8; background: #fff; cursor: pointer; font-size: 13px; font-weight: 600; }
+.seat input { display: none; }
+.seat.vip { border-color: #d97706; background: #fef3c7; }
+.seat.double { border-color: #be185d; background: #fce7f3; width: 60px; }
+.seat:has(input:checked) { background: #2563eb; border-color: #1e40af; color: #fff; }
+.seat.booked { background: #9ca3af; border-color: #6b7280; color: #fff; cursor: not-allowed; text-decoration: line-through; }
+.legend span { display: inline-block; margin-right: 16px; font-size: 13px; }
+.dot { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 2px solid #94a3b8; vertical-align: middle; margin-right: 4px; }
+.dot.vip { border-color: #d97706; background: #fef3c7; }
+.dot.double { border-color: #be185d; background: #fce7f3; }
+.dot.booked { background: #9ca3af; border-color: #6b7280; }
+.dot.sel { background: #2563eb; border-color: #1e40af; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.stat { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.stat .num { font-size: 24px; font-weight: 700; color: #1f2a44; margin-top: 4px; }
+.bar { display: inline-block; width: 130px; height: 10px; background: #e5e7eb; border-radius: 5px; vertical-align: middle; margin-right: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #16a34a; }
+details summary { cursor: pointer; color: #2563eb; font-size: 13px; margin-top: 8px; }
+details pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 13px; }

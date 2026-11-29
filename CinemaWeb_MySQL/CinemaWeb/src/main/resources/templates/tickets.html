@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Vé đã đặt')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Vé đã đặt</h1>
+
+    <form class="card form-row" th:action="@{/tickets}" method="get">
+        <div>
+            <label>Lọc theo khách hàng</label>
+            <select name="customerId">
+                <option value="">-- Tất cả --</option>
+                <option th:each="c : ${customers}" th:value="${c.id}" th:selected="${c.id == selectedCustomerId}"
+                        th:text="${c.id + ' - ' + c.fullName}"></option>
+            </select>
+        </div>
+        <div><button class="btn" type="submit">Lọc</button></div>
+    </form>
+
+    <p th:if="${#lists.isEmpty(tickets)}" class="muted">Chưa có vé nào.</p>
+
+    <table th:unless="${#lists.isEmpty(tickets)}">
+        <thead>
+        <tr><th>Mã vé</th><th>Khách hàng</th><th>Phim</th><th>Suất chiếu</th><th>Ghế</th><th>Giá vé</th><th>Trạng thái</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${tickets}">
+            <td th:text="${t.id}">VE0001</td>
+            <td th:text="${t.customer.fullName} + ' (' + ${t.customer.type.displayName} + ')'"></td>
+            <td th:text="${t.movie.title}"></td>
+            <td th:text="${t.showtime.id} + ' - ' + ${#temporals.format(t.showtime.startTime, 'dd/MM HH:mm')}"></td>
+            <td th:text="${t.seat.number} + ' (' + ${t.seat.type.displayName} + ')'"></td>
+            <td th:text="${#numbers.formatDecimal(t.finalPrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+            <td>
+                <span class="badge ok" th:if="${t.paymentStatus.name() == 'PAID'}" th:text="${t.paymentStatus.displayName}"></span>
+                <span class="badge warn" th:unless="${t.paymentStatus.name() == 'PAID'}" th:text="${t.paymentStatus.displayName}"></span>
+            </td>
+            <td>
+                <th:block th:unless="${t.paymentStatus.name() == 'PAID'}">
+                    <a class="btn green" th:href="@{/tickets/{id}/pay(id=${t.id})}">Thanh toán</a>
+                    <form class="inline" th:action="@{/tickets/{id}/cancel(id=${t.id})}" method="post"
+                          onsubmit="return confirm('Hủy vé này và trả ghế?');">
+                        <input type="hidden" name="customerId" th:value="${selectedCustomerId}">
+                        <button class="btn danger" type="submit">Hủy vé</button>
+                    </form>
+                </th:block>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

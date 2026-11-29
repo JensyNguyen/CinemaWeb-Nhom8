@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Báo cáo')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Báo cáo doanh thu &amp; thống kê</h1>
+    <p class="muted">Số liệu được lấy trực tiếp từ CSDL bằng các câu SQL.</p>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="muted">Tổng doanh thu</div>
+            <div class="num" th:text="${#numbers.formatDecimal(summary.revenue, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</div>
+        </div>
+        <div class="stat">
+            <div class="muted">Vé đã thanh toán</div>
+            <div class="num" th:text="${summary.paidTickets}">0</div>
+        </div>
+        <div class="stat">
+            <div class="muted">Vé chưa thanh toán (đang giữ ghế)</div>
+            <div class="num" th:text="${summary.unpaidTickets}">0</div>
+        </div>
+        <div class="stat">
+            <div class="muted">Lần thanh toán thất bại</div>
+            <div class="num" th:text="${summary.failedPayments}">0</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Doanh thu theo phim</h3>
+        <p class="muted" th:if="${#lists.isEmpty(byMovie)}">Chưa có vé nào được thanh toán.</p>
+        <table th:unless="${#lists.isEmpty(byMovie)}">
+            <thead><tr><th>Phim</th><th>Số vé</th><th>Doanh thu</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${byMovie}">
+                <td th:text="${r.movieTitle}"></td>
+                <td th:text="${r.ticketCount}"></td>
+                <td th:text="${#numbers.formatDecimal(r.revenue, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>Doanh thu theo hình thức thanh toán</h3>
+        <p class="muted" th:if="${#lists.isEmpty(byMethod)}">Chưa có giao dịch thành công.</p>
+        <table th:unless="${#lists.isEmpty(byMethod)}">
+            <thead><tr><th>Hình thức</th><th>Số giao dịch</th><th>Tổng tiền</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${byMethod}">
+                <td th:text="${r.methodName}"></td>
+                <td th:text="${r.transactions}"></td>
+                <td th:text="${#numbers.formatDecimal(r.total, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>Doanh thu theo ngày</h3>
+        <p class="muted" th:if="${#lists.isEmpty(byDay)}">Chưa có giao dịch thành công.</p>
+        <table th:unless="${#lists.isEmpty(byDay)}">
+            <thead><tr><th>Ngày</th><th>Số giao dịch</th><th>Tổng tiền</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${byDay}">
+                <td th:text="${#temporals.format(r.date, 'dd/MM/yyyy')}"></td>
+                <td th:text="${r.transactions}"></td>
+                <td th:text="${#numbers.formatDecimal(r.total, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>Tình trạng ghế của từng suất chiếu</h3>
+        <table>
+            <thead><tr><th>Suất</th><th>Phim</th><th>Phòng</th><th>Bắt đầu</th><th>Đã đặt / Tổng</th><th>Lấp đầy</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${occupancy}">
+                <td th:text="${r.showtimeId}"></td>
+                <td th:text="${r.movieTitle}"></td>
+                <td th:text="${r.roomName}"></td>
+                <td th:text="${#temporals.format(r.startTime, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${r.soldSeats} + ' / ' + ${r.totalSeats}"></td>
+                <td>
+                    <span class="bar"><i th:style="'width:' + ${r.occupancyPercent} + '%'"></i></span>
+                    <span th:text="${r.occupancyPercent} + '%'"></span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>Top 5 khách hàng chi tiêu nhiều nhất</h3>
+        <p class="muted" th:if="${#lists.isEmpty(topCustomers)}">Chưa có dữ liệu.</p>
+        <table th:unless="${#lists.isEmpty(topCustomers)}">
+            <thead><tr><th>Mã</th><th>Họ tên</th><th>Loại</th><th>Số vé</th><th>Tổng chi</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${topCustomers}">
+                <td th:text="${r.customerId}"></td>
+                <td th:text="${r.fullName}"></td>
+                <td th:text="${r.customerType}"></td>
+                <td th:text="${r.ticketCount}"></td>
+                <td th:text="${#numbers.formatDecimal(r.totalSpent, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

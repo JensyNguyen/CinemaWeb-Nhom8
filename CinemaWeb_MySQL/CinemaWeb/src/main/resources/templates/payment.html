@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Thanh toán')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Thanh toán vé <span th:text="${ticket.id}">VE0001</span></h1>
+
+    <div class="card">
+        <p><b th:text="${ticket.movie.title}"></b> • Suất <span th:text="${ticket.showtime.id}"></span>
+            (<span th:text="${#temporals.format(ticket.showtime.startTime, 'dd/MM/yyyy HH:mm')}"></span>) •
+            Ghế <b th:text="${ticket.seat.number}"></b></p>
+        <p>Khách hàng: <span th:text="${ticket.customer.fullName}"></span>
+            (<span th:text="${ticket.customer.type.displayName}"></span>)</p>
+        <p>Số tiền cần thanh toán:
+            <b th:text="${#numbers.formatDecimal(ticket.finalPrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></b></p>
+        <p>Trạng thái: <span th:text="${ticket.paymentStatus.displayName}"></span></p>
+    </div>
+
+    <form class="card" th:if="${ticket.paymentStatus.name() != 'PAID'}"
+          th:action="@{/tickets/{id}/pay(id=${ticket.id})}" method="post">
+        <label>Hình thức thanh toán</label>
+        <select name="method" id="method" onchange="toggleFields()">
+            <option value="cash">Tiền mặt</option>
+            <option value="bank">Chuyển khoản</option>
+            <option value="ewallet">Ví điện tử</option>
+        </select>
+
+        <div id="f-cash">
+            <label>Số tiền khách đưa (đ)</label>
+            <input type="number" name="cashGiven" min="0" step="1000">
+        </div>
+        <div id="f-bank" style="display:none">
+            <label>Số tài khoản (8-16 chữ số)</label>
+            <input type="text" name="account">
+        </div>
+        <div id="f-ewallet" style="display:none">
+            <label>Tên ví (Momo, ZaloPay...)</label>
+            <input type="text" name="walletName">
+            <label>Số dư ví (đ)</label>
+            <input type="number" name="walletBalance" min="0" step="1000">
+        </div>
+
+        <button class="btn green" type="submit">Xác nhận thanh toán</button>
+        <a class="btn gray" th:href="@{/tickets(customerId=${ticket.customer.id})}">← Quay lại</a>
+    </form>
+
+    <p th:if="${ticket.paymentStatus.name() == 'PAID'}">
+        <a class="btn gray" th:href="@{/tickets(customerId=${ticket.customer.id})}">← Quay lại</a>
+    </p>
+
+    <script>
+        function toggleFields() {
+            var m = document.getElementById('method').value;
+            ['cash', 'bank', 'ewallet'].forEach(function (k) {
+                document.getElementById('f-' + k).style.display = (k === m) ? 'block' : 'none';
+            });
+        }
+    </script>
+</main>
+</body>
+</html>

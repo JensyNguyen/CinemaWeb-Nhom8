@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Khách hàng')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Khách hàng</h1>
+
+    <form class="card" th:action="@{/customers}" method="post">
+        <h3>Đăng ký khách hàng mới</h3>
+        <div class="form-row">
+            <div><label>Họ tên</label><input type="text" name="fullName" required></div>
+            <div><label>Số điện thoại</label><input type="text" name="phone" placeholder="0901234567" required></div>
+            <div><label>Email</label><input type="email" name="email" required></div>
+            <div>
+                <label>Loại khách hàng</label>
+                <select name="type">
+                    <option th:each="t : ${types}" th:value="${t.name()}" th:text="${t.displayName}"></option>
+                </select>
+            </div>
+            <div><button class="btn green" type="submit">Đăng ký</button></div>
+        </div>
+    </form>
+
+    <table>
+        <thead><tr><th>Mã</th><th>Họ tên</th><th>Số điện thoại</th><th>Email</th><th>Loại</th></tr></thead>
+        <tbody>
+        <tr th:each="c : ${customers}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.fullName}"></td>
+            <td th:text="${c.phone}"></td>
+            <td th:text="${c.email}"></td>
+            <td th:text="${c.type.displayName}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

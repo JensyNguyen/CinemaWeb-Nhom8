@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Có lỗi xảy ra')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <h1>Có lỗi xảy ra</h1>
+    <div class="alert error" th:text="${message} ?: 'Đã xảy ra lỗi. Vui lòng thử lại.'"></div>
+    <a class="btn" th:href="@{/}">Về trang chủ</a>
+</main>
+</body>
+</html>

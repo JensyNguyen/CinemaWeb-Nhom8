@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Suất chiếu')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Suất chiếu: <span th:text="${movie.title}">Tên phim</span></h1>
+    <p class="muted">
+        <span th:text="${movie.genre}"></span> • <span th:text="${movie.duration} + ' phút'"></span> •
+        <span th:text="${movie.status.displayName}"></span>
+    </p>
+
+    <p th:if="${#lists.isEmpty(showtimes)}" class="muted">Phim chưa có suất chiếu.</p>
+
+    <table th:unless="${#lists.isEmpty(showtimes)}">
+        <thead>
+        <tr><th>Mã</th><th>Phòng</th><th>Bắt đầu</th><th>Kết thúc</th><th>Giá cơ bản</th><th>Ghế trống</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${showtimes}">
+            <td th:text="${s.id}">S001</td>
+            <td th:text="${s.room.name}">Phòng 1</td>
+            <td th:text="${#temporals.format(s.startTime, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${#temporals.format(s.endTime, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${#numbers.formatDecimal(s.basePrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+            <td th:text="${#lists.size(s.availableSeats)} + ' / ' + ${#lists.size(s.seats)}"></td>
+            <td>
+                <a class="btn" th:if="${movie.showing}" th:href="@{/showtimes/{id}(id=${s.id})}">Chọn ghế</a>
+                <span class="muted" th:unless="${movie.showing}">Ngừng chiếu</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <p><a class="btn gray" th:href="@{/}">← Quay lại</a></p>
+</main>
+</body>
+</html>

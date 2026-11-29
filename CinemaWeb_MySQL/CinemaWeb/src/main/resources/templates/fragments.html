@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' - Rạp phim sinh viên'">Rạp phim sinh viên</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="nav">
+    <span class="brand">🎬 Rạp phim sinh viên</span>
+    <a th:href="@{/}">Phim đang chiếu</a>
+    <a th:href="@{/tickets}">Vé đã đặt</a>
+    <a th:href="@{/customers}">Khách hàng</a>
+    <a th:href="@{/admin/movies}">Quản lý phim</a>
+    <a th:href="@{/admin/showtimes}">Quản lý suất chiếu</a>
+    <a th:href="@{/admin/reports}">Báo cáo</a>
+</nav>
+<div th:fragment="messages">
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+</div>
+</body>
+</html>
